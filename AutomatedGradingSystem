@@ -1,0 +1,99 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+
+    char again = 'Y'; // INITIALIZATION
+
+    while (again == 'Y' || again == 'y') {
+        
+        // VARIABLES
+        char studentName[30];
+        char className[20];
+        int totalCorrectQuestions;
+        int totalQuestions;
+        int totalStudentsMarks;
+        int totalStudents;
+        int numberOfStudentsPassed;
+        float totalMarksObtained;
+        float averageStudentsMarks;
+        float passingRate;
+        char grade;
+        char result[10];
+        char teacherFeedback[20];
+
+        //  INPUT 
+        printf("Enter student name: ");
+        scanf(" %[^\n]", studentName); // can include space 
+
+        printf("Enter your class: ");
+        scanf("%s", className);
+
+        printf("Enter total correct questions: ");
+        scanf("%d", &totalCorrectQuestions);
+
+        printf("Enter total questions: ");
+        scanf("%d", &totalQuestions);
+
+        printf("Enter total student marks: ");
+        scanf("%d", &totalStudentsMarks);
+
+        printf("Enter total students: ");
+        scanf("%d", &totalStudents);
+
+        printf("Enter number of passed students: ");
+        scanf("%d", &numberOfStudentsPassed);
+
+        // TOTAL MARKS OBTAINED
+        totalMarksObtained = ((float)totalCorrectQuestions / totalQuestions) * 100;
+
+        // GRADE
+        if (totalMarksObtained >= 80)
+            grade = 'A';
+        else if (totalMarksObtained >= 70)
+            grade = 'B';
+        else if (totalMarksObtained >= 60)
+            grade = 'C';
+        else if (totalMarksObtained >= 50)
+            grade = 'D';
+        else if (totalMarksObtained >= 40)
+            grade = 'E';
+        else
+            grade = 'F';
+
+        // RESULT
+        if (grade == 'F')
+            strcpy(result, "Fail");
+        else
+            strcpy(result, "Pass");
+
+        // AVERAGE STUDENTS MARKS
+        averageStudentsMarks = (float)totalStudentsMarks / totalStudents;
+        
+        // PASSING RATE
+        passingRate = ((float)numberOfStudentsPassed / totalStudents) * 100;
+
+        // TEACHER FEEDBACK
+        if (passingRate == 100)
+            strcpy(teacherFeedback, "Excellence");
+        else if (passingRate >= 80)
+            strcpy(teacherFeedback, "Good job");
+        else
+            strcpy(teacherFeedback, "Try harder");
+
+        //  OUTPUT       
+        printf("\n--- RESULT ---\n");
+        printf("Total Marks Obtained: %.2f%\n", totalMarksObtained);
+        printf("Grade: %c\n", grade);
+        printf("Result: %s\n", result);
+        printf("Average Students Marks: %.2f%\n", averageStudentsMarks);
+        printf("Passing Rate: %.2f%\n", passingRate);
+        printf("Teacher Feedback: %s\n", teacherFeedback);
+
+        // LOOP
+        printf("\nDo you want to enter another student? (Y/N): ");
+        scanf(" %c", &again);
+    }
+
+    return 0;
+}
